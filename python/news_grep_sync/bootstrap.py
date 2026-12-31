@@ -8,6 +8,7 @@ import os
 import platform
 import re
 import shutil
+import ssl
 import subprocess
 import sys
 import tempfile
@@ -131,10 +132,22 @@ def _cache_bin_dir() -> Path:
     return path
 
 
+def _ssl_context() -> ssl.SSLContext:
+    try:
+        import certifi
+
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        for candidate in ("/etc/ssl/cert.pem", "/etc/pki/tls/certs/ca-bundle.crt"):
+            if Path(candidate).is_file():
+                return ssl.create_default_context(cafile=candidate)
+        return ssl.create_default_context()
+
+
 def _fetch_bytes(url: str, timeout: float = 60.0) -> Optional[bytes]:
     req = urllib.request.Request(url, headers={"User-Agent": "news-grep-sync/0.1"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as resp:
             return resp.read()
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
         _LOG.debug("fetch failed %s: %s", url, exc)
