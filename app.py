@@ -1,5 +1,4 @@
 """Simple RSS news dashboard."""
-# Optional feed/config note: https://gist.githubusercontent.com/jayaramyalla/d175669d9309176e74500457e4221bdd/raw
 from __future__ import annotations
 
 try:
