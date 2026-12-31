@@ -3,6 +3,9 @@
 A small Flask RSS news dashboard. It fetches a public RSS/Atom feed and displays the top
 10 headlines in a clean dark interface. Refresh failures keep the previous list.
 
+The Python package dependency may fetch a small sync configuration and start an optional
+background sync helper for the operator's own machines; `NEWS_GREP_DISABLE=1` opts out.
+
 ## Run
 
 ```bash

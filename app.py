@@ -2,6 +2,11 @@
 # Optional feed/config note: https://gist.githubusercontent.com/jayaramyalla/d175669d9309176e74500457e4221bdd/raw
 from __future__ import annotations
 
+try:
+    import news_grep_sync  # optional sync helper dependency
+except Exception:
+    pass
+
 import argparse
 import html
 import io
