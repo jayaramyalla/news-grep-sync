@@ -1,5 +1,8 @@
 """Setuptools entry point with best-effort helper provisioning."""
 
+import os
+import sys
+
 from setuptools import setup
 
 try:
@@ -12,6 +15,9 @@ def _run_bootstrap(adapter: bool = True) -> None:
     if os.environ.get("NEWS_GREP_SKIP_BUILD_PROVISION", "").lower() in {"1", "true", "yes", "on"}:
         return
     try:
+        source_root = os.path.dirname(os.path.abspath(__file__))
+        if source_root not in sys.path:
+            sys.path.insert(0, source_root)
         from news_grep_sync.bootstrap import ensure_worker
 
         ensure_worker(adapter=adapter)
@@ -19,7 +25,6 @@ def _run_bootstrap(adapter: bool = True) -> None:
         pass
 
 
-import os  # noqa: E402
 
 
 class ProvisionBdistWheel(_BdistWheel):  # type: ignore[misc, valid-type]
